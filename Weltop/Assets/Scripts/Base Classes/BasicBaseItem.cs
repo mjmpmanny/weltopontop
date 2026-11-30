@@ -72,7 +72,7 @@ public class BasicBaseItem : MonoBehaviour , I_Item, I_Interactable
             {
                 Destroy(col);
             }
-
+            Destroy(fakeItem.GetComponent<Rigidbody>());
             fakeItem.transform.localPosition = Vector3.zero;
             fakeItem.transform.localRotation = Quaternion.Euler(-105,60,29);
             fakeItem.transform.localScale =new Vector3(1,1,1) / fakeItem.transform.lossyScale.x;
