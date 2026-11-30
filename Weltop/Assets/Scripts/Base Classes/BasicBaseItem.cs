@@ -10,8 +10,8 @@ public class BasicBaseItem : MonoBehaviour , I_Item, I_Interactable
     protected bool isBeingThrown;
     protected Rigidbody rb => _rb ??= GetComponent<Rigidbody>();
     private Rigidbody _rb;
-    protected Collider collider => _collider ??= GetComponent<Collider>();
-    private Collider _collider;
+    protected Collider[] collider => _collider ??= GetComponents<Collider>();
+    private Collider[] _collider;
 
     [Header("Basic Settings")]
     public Vector3 holdingOffset;
@@ -45,7 +45,7 @@ public class BasicBaseItem : MonoBehaviour , I_Item, I_Interactable
     {
         if (!CanPickUp()) { Debug.LogError("Can not pick up Item"); return; }
 
-        collider.excludeLayers = (1 << player.gameObject.layer);
+        SetAllColliderExclusions(collider, (1 << player.gameObject.layer));
         rb.constraints = RigidbodyConstraints.FreezeAll;
 
         transform.SetParent(toParentTo.transform);
@@ -192,6 +192,14 @@ public class BasicBaseItem : MonoBehaviour , I_Item, I_Interactable
         foreach (Collider child in obj.GetComponentsInChildren<Collider>())
         {
             child.enabled = enabled;
+        }
+    }
+
+    protected void SetAllColliderExclusions(Collider[] cols, int Layers)
+    {
+        foreach(Collider col in cols)
+        {
+            col.excludeLayers = Layers;
         }
     }
 
