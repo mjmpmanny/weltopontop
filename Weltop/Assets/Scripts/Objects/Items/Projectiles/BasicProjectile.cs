@@ -8,7 +8,6 @@ public class BasicProjectile : Projectile
     public float speed = 1f;
     [Tooltip("A multiplier of how this object is affected by gravity. Use 0 to ignore gravity.")]
     public float gravityModifier = 0f;
-    private Rigidbody rb;
     private void Start()
     {
             rb = GetComponent<Rigidbody>();

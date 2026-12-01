@@ -3,26 +3,82 @@ using UnityEngine;
 
 public class LazerGun : RangedBaseItem
 {
+    
+    [Header("Laser Settings")]
+    [Min(0.01f)]
+    public float range = 1000f;
+
+    [Min(0f)]
+    public float aimRadius = 0.3f;
+
+    [Min(0f)]
+    public float hitStrengthMultiplier = 2f;
+    
     public override void UseItem(Vector3 origin, Vector3 forward)
     {
-        Vector3 norigin = transform.position + transform.rotation * MussleOffset;
+        if (projectile == null || !TryBeginShot())
+            return;
+
+        forward.Normalize();
+
+        int playerLayers = 15 << 6;
+        int ownPlayerLayer = 1 << player.gameObject.layer;
+        int hitMask = (playerLayers & ~ownPlayerLayer) | (1 << 0);
+
         RaycastHit hit;
-        bool raycast = Physics.Raycast(origin, forward, out hit, 1000, ~(1 << player.gameObject.layer));
-        
-        UseVisual(norigin, forward, raycast ? hit.point : origin + forward * 1000);
-        base.fakeItem.UseVisual(norigin, forward, raycast ? hit.point : origin + forward * 1000);
-        if (raycast) {
-            CheckIfHitPlayer(hit,forward);
+        bool foundHit;
+
+        if (aimRadius > 0f)
+        {
+            foundHit = Physics.SphereCast(
+                origin,
+                aimRadius,
+                forward,
+                out hit,
+                range,
+                hitMask,
+                QueryTriggerInteraction.Ignore);
+        }
+        else
+        {
+            foundHit = Physics.Raycast(
+                origin,
+                forward,
+                out hit,
+                range,
+                hitMask,
+                QueryTriggerInteraction.Ignore);
         }
 
+        Vector3 endpoint = foundHit
+            ? hit.point
+            : origin + forward * range;
 
+        Vector3 muzzlePosition =
+            transform.position + transform.rotation * MussleOffset;
+
+        UseVisual(muzzlePosition, forward, endpoint);
+
+        if (fakeItem != null)
+            fakeItem.UseVisual(muzzlePosition, forward, endpoint);
+
+        if (foundHit)
+            CheckIfHitPlayer(hit, forward);
+
+        FinishShot();
     }
 
-    public void CheckIfHitPlayer(RaycastHit hit,Vector3 direction)
+    public void CheckIfHitPlayer(RaycastHit hit, Vector3 direction)
     {
-        if (hit.collider.gameObject.layer >= 6 && hit.collider.gameObject.layer <= 9)
-        {   
-            Shove.ApplyShoveHit(hit.collider.gameObject,hit.point, direction);
+        int targetLayer = hit.collider.gameObject.layer;
+
+        if (targetLayer >= 6 && targetLayer <= 9)
+        {
+            Shove.ApplyShoveHit(
+                hit.collider.gameObject,
+                hit.point,
+                direction,
+                hitStrengthMultiplier);
         }
     }
 
@@ -37,6 +93,8 @@ public class LazerGun : RangedBaseItem
         {
             ((HitscanProjectile)instantiatedProjectile).HitPosition = endpoint;
         }
+        
+        instantiatedProjectile.transform.SetParent(null, true);
 
     }
 }

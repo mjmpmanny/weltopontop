@@ -4,7 +4,6 @@ using UnityEngine;
 
 
 [RequireComponent(typeof(Rigidbody))]
-[RequireComponent(typeof(Component))]
 public class MeleeBaseItem : BasicBaseItem
 {
     [SerializeField] protected Transform swingVisual;
@@ -48,22 +47,43 @@ public class MeleeBaseItem : BasicBaseItem
         GameObject target = FindPlayerToTarget(2, origin, rotation);
         if (target != null)
         {
-            target.transform.root.GetComponentInChildren<RagdollController>().Ragdoll(player.transform.position, hitForce * transform.forward);
+            float strengthMultiplier =
+                GlobalParameters.ShovePower > 0f
+                    ? hitForce / GlobalParameters.ShovePower
+                    : 1f;
+
+            Shove.ApplyShoveHit(
+                target,
+                player.transform.position,
+                rotation,
+                strengthMultiplier);
         }
 
         swingCooldownTimer = swingCooldown;
     }
 
-    private GameObject FindPlayerToTarget(int raycastDistance, Vector3 origin, Vector3 forward)
+    private GameObject FindPlayerToTarget(
+        int raycastDistance,
+        Vector3 origin,
+        Vector3 forward)
     {
-        RaycastHit hit;
-        if (Physics.Raycast(origin, forward, out hit, raycastDistance, ((15<<6) & ~player.gameObject.layer)))
+        int playerLayers = 15 << 6;
+        int ownPlayerLayer = 1 << player.gameObject.layer;
+
+        int hitMask = (playerLayers & ~ownPlayerLayer) | (1 << 0);
+
+        if (Physics.Raycast(
+                origin,
+                forward,
+                out RaycastHit hit,
+                raycastDistance,
+                hitMask,
+                QueryTriggerInteraction.Ignore))
         {
             return hit.collider.gameObject;
-        } else
-        {
-            return null;
         }
+
+        return null;
     }
 
 }

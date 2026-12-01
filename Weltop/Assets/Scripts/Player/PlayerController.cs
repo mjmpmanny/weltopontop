@@ -37,6 +37,9 @@ public class PlayerController : MonoBehaviour
     [HideInInspector]
     public PlayerAnimationController animationController;
     private ViewSwitcher viewSwitcher;
+    
+    [Header("Item Drop Safety")]
+    public float itemDropEdgeMargin = 0.75f;
 
     /// <summary>
     /// Last spot player touched solid ground
@@ -105,10 +108,34 @@ public class PlayerController : MonoBehaviour
 
         CapsuleCollider cap = GetComponent<CapsuleCollider>();
         RaycastHit hit;
-        bool raycastHit = Physics.SphereCast(transform.position + new Vector3(0, cap.height / 2 - cap.radius, 0), cap.radius * 0.9f, Vector3.down, out hit, (cap.radius - cap.radius * 0.1f) + 1.01f, 1);
+        bool raycastHit = Physics.SphereCast(
+            transform.position + new Vector3(
+                0f, cap.height / 2f - cap.radius, 0f),
+            cap.radius * 0.9f,
+            Vector3.down,
+            out hit,
+            (cap.radius - cap.radius * 0.1f) + 1.01f,
+            1 << 0,
+            QueryTriggerInteraction.Ignore);
+        
+        // Save a drop position only when solid ground is directly below us.
+        if (canMove && LandingTimer < 0 &&
+            rb.linearVelocity.y <= 0.1f &&
+            Physics.Raycast(
+                cap.bounds.center,
+                Vector3.down,
+                out RaycastHit safeGround,
+                cap.bounds.extents.y + 0.1f,
+                1 << 0,
+                QueryTriggerInteraction.Ignore) &&
+            safeGround.normal.y >= 0.5f && HasSafeDropSpace(safeGround.point))
+        {
+            LastSolidGround = safeGround.point;
+        }
+        
         if (raycastHit && LandingTimer < 0)
         {
-            LastSolidGround = transform.position;
+           
             OnGround = CoyoteJumpTime;
             rb.linearDamping = momentumDampening;
             animationController.OnLand();
@@ -134,7 +161,6 @@ public class PlayerController : MonoBehaviour
 
         if (!canMove)
             return;
-
         if (raycastHit && LandingTimer < 0)
         {//Ground Movement
 
@@ -166,6 +192,35 @@ public class PlayerController : MonoBehaviour
             rb.AddForce(move * AirAccel * (MovementMultiplier + itemMovementMultiplier), ForceMode.VelocityChange);
 
         }
+    }
+    
+    private bool HasSafeDropSpace(Vector3 groundPoint)
+    {
+        const int sampleCount = 8;
+
+        for (int i = 0; i < sampleCount; i++)
+        {
+            float angle = i * Mathf.PI * 2f / sampleCount;
+
+            Vector3 offset = new Vector3(
+                Mathf.Cos(angle),
+                0f,
+                Mathf.Sin(angle)) * itemDropEdgeMargin;
+
+            if (!Physics.Raycast(
+                    groundPoint + offset + Vector3.up * 0.25f,
+                    Vector3.down,
+                    out RaycastHit support,
+                    0.5f,
+                    1 << 0,
+                    QueryTriggerInteraction.Ignore) ||
+                support.normal.y < 0.5f)
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
     
 

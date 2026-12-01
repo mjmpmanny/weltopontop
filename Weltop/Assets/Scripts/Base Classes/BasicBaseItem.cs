@@ -1,5 +1,4 @@
 using DG.Tweening;
-using Unity.Multiplayer.PlayMode;
 using UnityEngine;
 
 public class BasicBaseItem : MonoBehaviour , I_Item, I_Interactable
@@ -100,16 +99,29 @@ public class BasicBaseItem : MonoBehaviour , I_Item, I_Interactable
     }
     public virtual void DropItem(Vector3 pos)
     {
+        if (fakeItem != null)
+        {
+            Destroy(fakeItem.gameObject);
+            fakeItem = null;
+        }
 
-        SetColliderEnabled(gameObject, true);
-        SetAllChildLayers(gameObject, 16);
-        fakeItem.DestroyItem();
-        transform.SetParent(null);
+        transform.SetParent(null, true);
         transform.position = pos;
+
         IsBeingHeld = false;
-        rb.excludeLayers = (15 << 6);
+        isBeingThrown = false;
+        player = null;
+
+        SetAllChildLayers(gameObject, 16);
+        SetColliderEnabled(gameObject, true);
+        SetAllColliderExclusions(collider, 15 << 6);
+
+        rb.excludeLayers = 15 << 6;
         rb.constraints = RigidbodyConstraints.None;
+        rb.linearVelocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
     }
+    
     public virtual bool CanPickUp()
     {
         return !IsBeingHeld && !isBeingThrown;
@@ -120,7 +132,7 @@ public class BasicBaseItem : MonoBehaviour , I_Item, I_Interactable
     }
     public virtual bool IsBeginHeldBy(PlayerController player)
     {
-        return IsBeingHeld;
+        return IsBeingHeld && this.player == player;
     }
 
     public void OnCollisionEnter(Collision collision)
@@ -136,7 +148,6 @@ public class BasicBaseItem : MonoBehaviour , I_Item, I_Interactable
     {
         if (collision.collider.gameObject.layer == 0)
         {
-
             rb.excludeLayers = (15 << 6);//Collider cant interact players when not being thrown (can be changed if funny)
         } else if (collision.collider.gameObject.layer >= 6 && collision.collider.gameObject.layer <= 9 && isBeingThrown)
         {
@@ -149,12 +160,26 @@ public class BasicBaseItem : MonoBehaviour , I_Item, I_Interactable
     {
         if (IsBeingHeld && player != null)
         {
-            player.GetComponent<PlayerItemInteraction>().DropHeldItem();
+            PlayerItemInteraction interaction =
+                player.GetComponent<PlayerItemInteraction>();
+
+            if (interaction != null)
+                interaction.ClearHeldItem(this);
         }
+
+        IsBeingHeld = false;
+        player = null;
+
         if (fakeItem != null)
         {
-            fakeItem.DestroyItem();
+            if (fakeItem != null)
+            {
+                Destroy(fakeItem.gameObject);
+                fakeItem = null;
+            }
+            fakeItem = null;
         }
+
         Destroy(gameObject);
     }
 

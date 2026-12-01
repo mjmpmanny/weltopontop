@@ -66,25 +66,33 @@ public class PlayerItemInteraction : MonoBehaviour
     public void Interact(CallbackContext ctx)
     {
         I_Interactable nearest = null;
-        float nearestDist = float.MaxValue;
         float nearestDistanceSquared = pickupRange * pickupRange;
 
-        Collider[] cols = Physics.OverlapSphere(transform.position, pickupRange, 1 << 16);
-        List<I_Interactable> InteractableObjects = new List<I_Interactable>();
-        foreach (Collider col in cols)
+        Collider[] colliders = Physics.OverlapSphere(
+            transform.position,
+            pickupRange,
+            1 << 16,
+            QueryTriggerInteraction.Ignore);
+
+        foreach (Collider col in colliders)
         {
-            I_Interactable InteractableObject = col.gameObject.GetComponent<I_Interactable>();
-            if (InteractableObject.CanBeInteractedWith() && (transform.position - InteractableObject.GetPosition()).magnitude < nearestDist)
-            {
-                nearest = InteractableObject;
-            }
+            I_Interactable candidate = col.GetComponentInParent<I_Interactable>();
+
+            if (candidate == null || !candidate.CanBeInteractedWith())
+                continue;
+
+            float distanceSquared =
+                (transform.position - candidate.GetPosition()).sqrMagnitude;
+
+            if (distanceSquared >= nearestDistanceSquared)
+                continue;
+
+            nearest = candidate;
+            nearestDistanceSquared = distanceSquared;
         }
 
-
-        if (nearest == null)
-            return;
-
-        nearest.Interact(this);
+        if (nearest != null)
+            nearest.Interact(this);
     }
 
     public void PickupItem(I_Item item)
@@ -98,13 +106,17 @@ public class PlayerItemInteraction : MonoBehaviour
 
     public void DropHeldItem(bool discardIfNoGround = false)
     {
-        if (heldItem != null)
-        {
-            heldItem.DropItem(player.LastSolidGround);
-            heldItem = null;
 
-            playerAnimationController.SetAnimationStyle(0);
-        }
+        if (!IsHoldingItem)
+            return;
+
+        I_Item item = heldItem;
+        Vector3 dropPosition =
+            player.LastSolidGround + Vector3.up * 0.5f;
+
+        ClearHeldItem(item);
+        item.DropItem(dropPosition);
+
     }
 
     public void ThrowItem()
@@ -119,9 +131,22 @@ public class PlayerItemInteraction : MonoBehaviour
 
     public void UseItem()
     {
-       if (heldItem != null)
-        {
-            heldItem.UseItem(Cam.transform.position, Cam.transform.forward);
-        }
+        if (!IsHoldingItem)
+            return;
+
+        MarkItemAttackUsed();
+        heldItem.UseItem(Cam.transform.position, Cam.transform.forward);
     }
+    
+    public void ClearHeldItem(I_Item item)
+    {
+        if (!ReferenceEquals(heldItem, item))
+            return;
+
+        heldItem = null;
+
+        if (playerAnimationController != null)
+            playerAnimationController.SetAnimationStyle(0);
+    }
+    
 }

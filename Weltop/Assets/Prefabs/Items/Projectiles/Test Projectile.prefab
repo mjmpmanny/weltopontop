@@ -157,7 +157,7 @@ MonoBehaviour:
   destroyOnHit: 1
   playerOwner: {fileID: 0}
   speed: 20
-  gravityModifier: 1
+  gravityModifier: 0
 --- !u!1001 &8328834601910126107
 PrefabInstance:
   m_ObjectHideFlags: 0
