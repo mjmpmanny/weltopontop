@@ -1,17 +1,24 @@
+using System.Collections.Generic;
+using Unity.Cinemachine;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using static UnityEngine.InputSystem.InputAction;
 
 [RequireComponent(typeof(PlayerController), typeof(PlayerInput))]
 public class PlayerItemInteraction : MonoBehaviour
 {
     [SerializeField] private float pickupRange = 2.5f;
-
+    public GameObject RightHand;
     private Game game;
     private PlayerController player;
     private PlayerStats stats;
     private InputAction interact;
-    private Item heldItem;
-    public bool IsHoldingItem => heldItem != null && heldItem.isEquipped && heldItem.currentPlayer == player;
+    private InputAction Attack;
+    private PlayerAnimationController playerAnimationController;
+    private Camera Cam;
+    private I_Item heldItem;
+    public bool IsHoldingItem => heldItem != null && heldItem.IsBeginHeldBy(player);
     
     private int lastItemAttackFrame = -1;
 
@@ -24,10 +31,13 @@ public class PlayerItemInteraction : MonoBehaviour
 
     private void Start()
     {
-        game = FindFirstObjectByType<Game>();
+        game = FindAnyObjectByType<Game>();
         player = GetComponent<PlayerController>();
         stats = GetComponent<PlayerStats>();
         interact = GetComponent<PlayerInput>().actions["Interact"];
+        Attack = GetComponent<PlayerInput>().actions["Attack"];
+        Cam = transform.parent.GetComponentInChildren<Camera>();
+        playerAnimationController = transform.root.GetComponentInChildren<PlayerAnimationController>();
     }
 
     private void Update()
@@ -38,69 +48,105 @@ public class PlayerItemInteraction : MonoBehaviour
             (stats != null && stats.IsDead))
             return;
 
-        if (!interact.WasPressedThisFrame())
-            return;
-
-        if (heldItem != null)
+        if (interact.WasPressedThisFrame())
         {
-            DropHeldItem();
-            return;
+            if (heldItem != null)
+            {
+                ThrowItem();
+                return;
+            }
+            Interact(new CallbackContext());
         }
-
-        Item nearest = null;
+        if (Attack.WasPressedThisFrame() && IsHoldingItem)
+        {
+            UseItem();
+        }
+    }
+    
+    public void Interact(CallbackContext ctx)
+    {
+        I_Interactable nearest = null;
         float nearestDistanceSquared = pickupRange * pickupRange;
 
-        foreach (Item item in FindObjectsByType<Item>(FindObjectsSortMode.None))
+        Collider[] colliders = Physics.OverlapSphere(
+            transform.position,
+            pickupRange,
+            1 << 16,
+            QueryTriggerInteraction.Ignore);
+
+        foreach (Collider col in colliders)
         {
-            if (!item.isActiveAndEnabled || item.isEquipped ||
-                item.currentPlayer != null)
+            I_Interactable candidate = col.GetComponentInParent<I_Interactable>();
+
+            if (candidate == null || !candidate.CanBeInteractedWith())
                 continue;
 
             float distanceSquared =
-                (item.transform.position - transform.position).sqrMagnitude;
+                (transform.position - candidate.GetPosition()).sqrMagnitude;
 
-            if (distanceSquared > nearestDistanceSquared)
+            if (distanceSquared >= nearestDistanceSquared)
                 continue;
 
-            nearest = item;
+            nearest = candidate;
             nearestDistanceSquared = distanceSquared;
         }
 
-        if (nearest == null)
-            return;
-
-        nearest.EquipItem(player);
-        if (nearest.currentPlayer == player)
-            heldItem = nearest;
+        if (nearest != null)
+            nearest.Interact(this);
     }
+
+    public void PickupItem(I_Item item)
+    {
+        item.EquipItem(player,Cam.gameObject,RightHand);
+        heldItem = item;
+        playerAnimationController.SetAnimationStyle(heldItem.GetAnimationSet());
+    }
+
     
+
     public void DropHeldItem(bool discardIfNoGround = false)
     {
-        Item item = heldItem;
+
+        if (!IsHoldingItem)
+            return;
+
+        I_Item item = heldItem;
+        Vector3 dropPosition =
+            player.LastSolidGround + Vector3.up * 0.5f;
+
+        ClearHeldItem(item);
+        item.DropItem(dropPosition);
+
+    }
+
+    public void ThrowItem()
+    {
+        if (IsHoldingItem)
+        {
+            heldItem.ThrowItem(Cam.transform.position, Cam.transform.forward);
+            heldItem = null;
+            playerAnimationController.SetAnimationStyle(0);
+        }
+    }
+
+    public void UseItem()
+    {
+        if (!IsHoldingItem)
+            return;
+
+        MarkItemAttackUsed();
+        heldItem.UseItem(Cam.transform.position, Cam.transform.forward);
+    }
+    
+    public void ClearHeldItem(I_Item item)
+    {
+        if (!ReferenceEquals(heldItem, item))
+            return;
+
         heldItem = null;
 
-        if (item == null || item.currentPlayer != player)
-            return;
-
-        Transform aim = player.GetComponent<Shove>().playerCam.transform;
-        Quaternion facing = Quaternion.Euler(0f, aim.eulerAngles.y, 0f);
-        Vector3 dropPosition = transform.position + (facing * Vector3.forward) * 1.25f;
-
-        bool foundGround = Physics.Raycast(
-            dropPosition + Vector3.up, Vector3.down,
-            out RaycastHit ground, 4f, 1 << 0, QueryTriggerInteraction.Ignore);
-
-        if (foundGround)
-            dropPosition.y = ground.point.y + 0.25f;
-
-        item.OnDrop();
-
-        if (!foundGround && discardIfNoGround)
-        {
-            Destroy(item.gameObject);
-            return;
-        }
-
-        item.transform.SetPositionAndRotation(dropPosition, facing);
+        if (playerAnimationController != null)
+            playerAnimationController.SetAnimationStyle(0);
     }
+    
 }

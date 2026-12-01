@@ -15,6 +15,6 @@ MonoBehaviour:
   displayName: Projectile Item
   category: 0
   prefab: {fileID: 8803797871038684533, guid: 38c15aab928caf04597c7aa5d41c0dfb, type: 3}
-  previewPrefab: {fileID: 7082817062611548972, guid: c2ffc7580a592a143a95740b1394ca22, type: 3}
-  selectionWeight: 1
+  previewPrefab: {fileID: 7082817062611548972, guid: 6ad9a16b6f8e53648b1b08f4fd3263cd, type: 3}
+  selectionWeight: 5
   effects: []

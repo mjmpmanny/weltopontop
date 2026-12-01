@@ -11,9 +11,11 @@ GameObject:
   - component: {fileID: 2742172830826458794}
   - component: {fileID: 943336417757412844}
   - component: {fileID: 250771841126335314}
-  - component: {fileID: 4411438353841335493}
-  m_Layer: 0
-  m_Name: Plunger Gun
+  - component: {fileID: 3341346045999269298}
+  - component: {fileID: 6096426163634479791}
+  - component: {fileID: 3893790253371147734}
+  m_Layer: 16
+  m_Name: BasicGun
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -92,7 +94,7 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &4411438353841335493
+--- !u!114 &3341346045999269298
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -101,24 +103,64 @@ MonoBehaviour:
   m_GameObject: {fileID: 7082817062611548972}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a76bd56a7266eef478de6d61c991df9a, type: 3}
+  m_Script: {fileID: 11500000, guid: 642b7d9c894723d44b1df0d53f68079b, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlungerGun
-  useAmount: -1
-  secondsBetweenUse: 1
-  walkSpeedModifier: 0
-  jumpStrengthModifier: 0
-  itemHoldPositionOffset: {x: 0, y: 0, z: 0}
-  disableJump: 0
-  disableShove: 1
-  shootsProjectile: 1
-  shootsHitscan: 0
-  projectile: {fileID: -6231562713263131387, guid: 5252da5a77d428f4aa03c9beb5c402a4, type: 3}
-  isEquipped: 0
-  currentPlayer: {fileID: 0}
-  hitscanBeamPrefab: {fileID: 0}
-  hitscanMuzzle: {fileID: 0}
-  hitscanAimAssistRadius: 0.2
+  m_EditorClassIdentifier: Assembly-CSharp::RangedBaseItem
+  holdingOffset: {x: 0.5, y: -0.5, z: 1}
+  ThrowSpeed: 800
+  AnimationSet: 1
+  MussleOffset: {x: 0, y: 0, z: 0}
+  projectile: {fileID: 270876484587476934, guid: 011c35bef032a1f41acd4e166afc3e22, type: 3}
+  AmmoAmount: 10
+  shotCooldown: 1
+--- !u!54 &6096426163634479791
+Rigidbody:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7082817062611548972}
+  serializedVersion: 5
+  m_Mass: 1
+  m_LinearDamping: 0
+  m_AngularDamping: 0.05
+  m_CenterOfMass: {x: 0, y: 0, z: 0}
+  m_InertiaTensor: {x: 1, y: 1, z: 1}
+  m_InertiaRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ImplicitCom: 1
+  m_ImplicitTensor: 1
+  m_UseGravity: 1
+  m_IsKinematic: 0
+  m_Interpolate: 0
+  m_Constraints: 0
+  m_CollisionDetection: 0
+--- !u!65 &3893790253371147734
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7082817062611548972}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 0.28, y: 0.63, z: 0.8}
+  m_Center: {x: 0, y: 0.17, z: 0}
 --- !u!1001 &6476832062679467056
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -130,6 +172,22 @@ PrefabInstance:
     - target: {fileID: -6689036041284674117, guid: 9cf98822f3d0e0a4d882f25f337e581a, type: 3}
       propertyPath: m_Name
       value: cartoon_gun
+      objectReference: {fileID: 0}
+    - target: {fileID: -6689036041284674117, guid: 9cf98822f3d0e0a4d882f25f337e581a, type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: -5466147730498529503, guid: 9cf98822f3d0e0a4d882f25f337e581a, type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: -5214224284135318254, guid: 9cf98822f3d0e0a4d882f25f337e581a, type: 3}
+      propertyPath: m_Layer
+      value: 16
+      objectReference: {fileID: 0}
+    - target: {fileID: 2501334524297457283, guid: 9cf98822f3d0e0a4d882f25f337e581a, type: 3}
+      propertyPath: m_Layer
+      value: 16
       objectReference: {fileID: 0}
     - target: {fileID: 2774220344278030320, guid: 9cf98822f3d0e0a4d882f25f337e581a, type: 3}
       propertyPath: m_LocalScale.x
