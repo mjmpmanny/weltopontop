@@ -54,9 +54,15 @@ public class PlayerController : MonoBehaviour
     private float JumpMultiplier =>
         objectEffects != null ? objectEffects.JumpMultiplier : 1f;
     
+    //Sound effect handlers
+    private Audio audio;
+    private bool wasGroundedForAudio;
+    private bool movementAudioWasActive;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
+        audio = FindFirstObjectByType<Audio>();
         objectEffects = GetComponent<PlayerObjectEffects>();
         viewSwitcher = GetComponent<ViewSwitcher>();
         inp = GetComponent<PlayerInput>();
@@ -94,6 +100,7 @@ public class PlayerController : MonoBehaviour
             if (!canJump)
                 return;
             
+            audio.PlayPlayerSoundEffect(this, Audio.PlayerSoundEffect.Jump);
             OnGround = 0;
             LandingTimer = LandingCooldown;
             rb.linearDamping = 0;
@@ -146,6 +153,8 @@ public class PlayerController : MonoBehaviour
 
         }
         
+        UpdateMovementSounds(cap);
+        
         //basic movement
         Vector2 moveinput = inp.actions["Move"].ReadValue<Vector2>();
         Vector3 move = new Vector3(cam.transform.forward.x,0,cam.transform.forward.z).normalized * moveinput.y
@@ -191,6 +200,68 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity = rb.linearVelocity - HorizontalVal * AirDampening / 100;
             rb.AddForce(move * AirAccel * (MovementMultiplier + itemMovementMultiplier), ForceMode.VelocityChange);
 
+        }
+    }
+
+    private float footstepCounter = 0;
+    private void UpdateMovementSounds(CapsuleCollider cap)
+    {
+        bool groundedForAudio =
+            LandingTimer < 0f &&
+            rb.linearVelocity.y <= 0.1f &&
+            Physics.Raycast(
+                cap.bounds.center,
+                Vector3.down,
+                out RaycastHit ground,
+                cap.bounds.extents.y + 0.1f,
+                1 << 0,
+                QueryTriggerInteraction.Ignore) &&
+            ground.normal.y >= 0.5f;
+
+        if (!canMove || audio == null)
+        {
+            footstepCounter = 0f;
+            wasGroundedForAudio = groundedForAudio;
+            movementAudioWasActive = false;
+            return;
+        }
+
+        // Play once when an active player returns to the ground.
+        if (movementAudioWasActive &&
+            !wasGroundedForAudio &&
+            groundedForAudio)
+        {
+            audio.PlayPlayerSoundEffect(
+                this, Audio.PlayerSoundEffect.Land);
+        }
+
+        Vector3 horizontalVelocity = rb.linearVelocity;
+        horizontalVelocity.y = 0f;
+
+        if (groundedForAudio &&
+            horizontalVelocity.sqrMagnitude > 0.04f)
+        {
+            FootSteps();
+        }
+        else
+        {
+            footstepCounter = 0f;
+        }
+
+        wasGroundedForAudio = groundedForAudio;
+        movementAudioWasActive = true;
+    }
+
+    private void FootSteps()
+    {
+        footstepCounter += Time.fixedDeltaTime;
+
+        if (footstepCounter >= 0.25f)
+        {
+            audio.PlayPlayerSoundEffect(
+                this, Audio.PlayerSoundEffect.Step);
+
+            footstepCounter = 0f;
         }
     }
     

@@ -25,8 +25,10 @@ public class RagdollController : MonoBehaviour
     public bool isGetingUp;
     public Cam3rdPerson ragdollCam;
     public CamFirstPerson firstPerson;
+    private Audio audio;
     private void Start()
     {
+        audio = FindFirstObjectByType<Audio>();
         playerItemInteraction = GetComponent<PlayerItemInteraction>();
         firstPerson = transform.parent.GetComponentInChildren<CamFirstPerson>();
         camBrain = transform.parent.GetComponentInChildren<CamBrain>();
@@ -54,6 +56,14 @@ public class RagdollController : MonoBehaviour
     {
         if (viewSwitcher.SwitchToRagdoll())
         {
+            PlayerStats stats = GetComponent<PlayerStats>();
+
+            if (!isRagdolled && (stats == null || !stats.IsDead))
+            {
+                audio.PlayPlayerSoundEffect(
+                    playerCon,
+                    Audio.PlayerSoundEffect.Grunt);
+            }
             isRagdolled = true;
             RagdollTimer = RagdollTime;
             playerAnimationController.TriggerRagdoll(force, hitpoint,rb.linearVelocity);

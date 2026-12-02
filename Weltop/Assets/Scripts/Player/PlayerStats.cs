@@ -101,6 +101,9 @@ public class PlayerStats : MonoBehaviour
         GetComponent<PlayerItemInteraction>()?.DropHeldItem(discardIfNoGround: true);
         GetComponent<PlayerObjectEffects>()?.ClearEffects();
 
+        Audio audio = FindFirstObjectByType<Audio>();
+        audio.PlayPlayerSoundEffect(playerController, Audio.PlayerSoundEffect.Die);
+
         // Stop scoring when the player dies.
         isInsideHill = false;
         pointGivingCounter = 0f;

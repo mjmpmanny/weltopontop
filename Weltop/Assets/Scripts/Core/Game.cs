@@ -27,6 +27,7 @@ public class Game : MonoBehaviour
     private Transitions transitions;
     private HillMover hillMover;
     private UI ui;
+    private Audio audio;
     
     public bool currentlyInTransition = false;
     
@@ -48,6 +49,7 @@ public class Game : MonoBehaviour
 
     private void Awake()
     {
+        audio = GetComponent<Audio>();
         ui = GetComponent<UI>();
         transitions = GetComponent<Transitions>();
         spawnpointManager = GetComponent<SpawnpointManager>();
@@ -182,6 +184,7 @@ public class Game : MonoBehaviour
         {
             case RoundState.Parkour:
                 parkourRoundTimer = 0;
+                audio.PlayGameSoundEffect(0);
                 
                 foreach (I_Item item in GetAllItems())
                 {

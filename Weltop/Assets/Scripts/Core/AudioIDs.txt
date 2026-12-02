@@ -1,0 +1,17 @@
+Player Audio IDs:
+Got Hit = 0-2
+Jump = 3-6
+Land = 7-9
+Shove = 10-11
+Die = 12
+Step = 13;
+
+//Build Audio IDs
+Select Object = 0
+Valid Placement = 1
+Invalid Placement = 2
+
+//Item Audio IDs
+
+//Game Audio IDs
+Parkour Round End = 0
