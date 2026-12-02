@@ -221,7 +221,7 @@ public class PlaceableObject : MonoBehaviour
         if (invalid)
         {
             Audio audio = FindFirstObjectByType<Audio>();
-            audio.PlayBuildSoundEffect(Audio.PlaceableSoundEffect.Invalid);
+            audio.PlayBuildSoundEffect(2);
             return false;
         }
 

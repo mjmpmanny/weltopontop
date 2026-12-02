@@ -57,6 +57,7 @@ public class PlayerController : MonoBehaviour
     //Sound effect handlers
     private Audio audio;
     private bool justLanded;
+    private bool isMoving;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
@@ -89,6 +90,13 @@ public class PlayerController : MonoBehaviour
     {
         OnGround -= Time.deltaTime;
         LandingTimer -= Time.deltaTime;
+
+        isMoving = rb.linearVelocity.magnitude > 0f;
+        
+        if (isMoving && OnGround > 0)
+        {
+            FootSteps();
+        }
     }
 
         void jump(CallbackContext ctx)
@@ -203,6 +211,18 @@ public class PlayerController : MonoBehaviour
             rb.linearVelocity = rb.linearVelocity - HorizontalVal * AirDampening / 100;
             rb.AddForce(move * AirAccel * (MovementMultiplier + itemMovementMultiplier), ForceMode.VelocityChange);
 
+        }
+    }
+
+    private float footstepCounter = 0;
+    private void FootSteps()
+    {
+        footstepCounter += Time.deltaTime;
+
+        if (footstepCounter >= 0.25f)
+        {
+            audio.PlayPlayerSoundEffect(this, Audio.PlayerSoundEffect.Step);
+            footstepCounter = 0;
         }
     }
     

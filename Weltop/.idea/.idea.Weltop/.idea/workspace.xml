@@ -13,27 +13,14 @@
     <list default="true" id="48f8f46f-2651-4b53-ae31-0e1297c7edce" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.Weltop/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.Weltop/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Prefabs/Game.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefabs/Game.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Resources/Audio.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Resources/Audio/Music.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Resources/Audio/Music/build1.mp3" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Resources/Audio/Music/build1.mp3.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Resources/Audio/Music/parkour1.mp3" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Resources/Audio/Music/parkour1.mp3.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Resources/Audio/SFX.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Resources/Audio/SFX/Player.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Resources/Audio/SFX/Player/shove1.wav" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Resources/Audio/SFX/Player/shove1.wav.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/Indoor Arena.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/Indoor Arena.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/BuildMode/BuildModeController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/BuildMode/BuildModeController.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/BuildMode/ObjectSelectionCursors.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/BuildMode/ObjectSelectionCursors.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/BuildMode/ObjectSelectionCursors.cs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/BuildMode/ObjectSelectionCursors.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/BuildMode/PlaceableObject.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/BuildMode/PlaceableObject.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Core/Audio.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Audio.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Core/GlobalParameters.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Core/GlobalParameters.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Core/Game.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Core/Game.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerController.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerController.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerStats.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/PlayerStats.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Player/Shove.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Player/Shove.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/ProjectSettings/Packages/com.unity.probuilder/Settings.json" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/Packages/com.unity.probuilder/Settings.json" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/VersionControlSettings.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/VersionControlSettings.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -54,66 +41,73 @@
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {}
 }</component>
-  <component name="GitHubPullRequestState">{
-  &quot;prStates&quot;: [
+  <component name="GitHubPullRequestState"><![CDATA[{
+  "prStates": [
     {
-      &quot;id&quot;: {
-        &quot;id&quot;: &quot;PR_kwDOUfq6yM8AAAABHuAK-A&quot;,
-        &quot;number&quot;: 5
+      "id": {
+        "id": "PR_kwDOUfq6yM8AAAABHuAK-A",
+        "number": 5
       },
-      &quot;lastSeen&quot;: 1791671949961
+      "lastSeen": 1791671949961
     },
     {
-      &quot;id&quot;: {
-        &quot;id&quot;: &quot;PR_kwDOUfq6yM8AAAABIT9ZCQ&quot;,
-        &quot;number&quot;: 13
+      "id": {
+        "id": "PR_kwDOUfq6yM8AAAABIT9ZCQ",
+        "number": 13
       },
-      &quot;lastSeen&quot;: 1791992601535
+      "lastSeen": 1791992601535
     },
     {
-      &quot;id&quot;: {
-        &quot;id&quot;: &quot;PR_kwDOUfq6yM8AAAABI6ZepA&quot;,
-        &quot;number&quot;: 16
+      "id": {
+        "id": "PR_kwDOUfq6yM8AAAABI6ZepA",
+        "number": 16
       },
-      &quot;lastSeen&quot;: 1792187499175
+      "lastSeen": 1792187499175
     },
     {
-      &quot;id&quot;: {
-        &quot;id&quot;: &quot;PR_kwDOUfq6yM8AAAABLJfl-w&quot;,
-        &quot;number&quot;: 21
+      "id": {
+        "id": "PR_kwDOUfq6yM8AAAABLJfl-w",
+        "number": 21
       },
-      &quot;lastSeen&quot;: 1793203959038
+      "lastSeen": 1793203959038
     },
     {
-      &quot;id&quot;: {
-        &quot;id&quot;: &quot;PR_kwDOUfq6yM8AAAABLW2aVQ&quot;,
-        &quot;number&quot;: 23
+      "id": {
+        "id": "PR_kwDOUfq6yM8AAAABLW2aVQ",
+        "number": 23
       },
-      &quot;lastSeen&quot;: 1793220475202
+      "lastSeen": 1793220475202
     },
     {
-      &quot;id&quot;: {
-        &quot;id&quot;: &quot;PR_kwDOUfq6yM8AAAABNO4XCA&quot;,
-        &quot;number&quot;: 33
+      "id": {
+        "id": "PR_kwDOUfq6yM8AAAABNO4XCA",
+        "number": 33
       },
-      &quot;lastSeen&quot;: 1793984754150
+      "lastSeen": 1793984754150
     },
     {
-      &quot;id&quot;: {
-        &quot;id&quot;: &quot;PR_kwDOUfq6yM8AAAABPrJp-Q&quot;,
-        &quot;number&quot;: 46
+      "id": {
+        "id": "PR_kwDOUfq6yM8AAAABPrJp-Q",
+        "number": 46
       },
-      &quot;lastSeen&quot;: 1794939383094
+      "lastSeen": 1794939383094
     },
     {
-      &quot;id&quot;: {
-        &quot;id&quot;: &quot;PR_kwDOUfq6yM8AAAABQTkKuw&quot;,
-        &quot;number&quot;: 50
+      "id": {
+        "id": "PR_kwDOUfq6yM8AAAABQTkKuw",
+        "number": 50
       },
-      &quot;lastSeen&quot;: 1795109233416
+      "lastSeen": 1795109233416
+    },
+    {
+      "id": {
+        "id": "PR_kwDOUfq6yM8AAAABTbTMfw",
+        "number": 53
+      },
+      "lastSeen": 1796183650945
     }
   ]
-}</component>
+}]]></component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
     &quot;url&quot;: &quot;https://github.com/mjmpmanny/weltopontop&quot;,
@@ -143,6 +137,9 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scenes/Moving Hill Test.unity" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Base Classes/BuildableObject.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Base Classes/Projectile.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/BuildMode/ObjectSelectionCursors.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/chathaway/RiderProjects/weltopontop/Weltop/Assets/Scripts/Core/Audio.cs" root0="SKIP_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/Assets/Scripts/Core/AudioIDs.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Core/Game.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Core/GlobalParameters.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/Core/HillMover.cs" root0="FORCE_HIGHLIGHTING" />

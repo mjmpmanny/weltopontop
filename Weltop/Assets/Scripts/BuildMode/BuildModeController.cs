@@ -95,7 +95,7 @@ public class BuildModeController : MonoBehaviour, ICamera
         {
             hasPlacedObject = true;
             Audio audio = FindFirstObjectByType<Audio>();
-            audio.PlayBuildSoundEffect(Audio.PlaceableSoundEffect.Place);
+            audio.PlayBuildSoundEffect(1);
             game.CheckIfAllPlayersPlacedAnObject(this);
         }
     }

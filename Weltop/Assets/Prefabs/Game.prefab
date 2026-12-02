@@ -182,7 +182,10 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 326f63af08864274488daaefdbfe1f66, type: 3}
   - {fileID: 8300000, guid: 326f63af08864274488daaefdbfe1f66, type: 3}
   - {fileID: 8300000, guid: 7a0f377e60d76104da36391524b2d978, type: 3}
+  - {fileID: 8300000, guid: d4b55be9d16aaf54aa058469e69a3543, type: 3}
   itemSFX: []
+  gameSFX:
+  - {fileID: 8300000, guid: 348763a080d35b748995ea8bc34124c8, type: 3}
   currentSource: {fileID: 0}
   incomingSource: {fileID: 0}
   generalSFXSource: {fileID: 8957249525399740420}

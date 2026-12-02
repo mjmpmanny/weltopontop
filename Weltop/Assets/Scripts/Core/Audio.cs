@@ -12,35 +12,23 @@ public class Audio : MonoBehaviour
     public AudioClip[] buildSFX;
     public AudioClip[] playerSFX;
     public AudioClip[] itemSFX;
+    public AudioClip[] gameSFX;
     
     #region Enum Definitions
+
     public enum MusicType
     {
-        Countdown,
         ParkourRound,
         BuildRound
     }
-    
     public enum PlayerSoundEffect
     {
         Jump,
         Land,
         Grunt,
         Shove,
-        Die
-    }
-
-    public enum PlaceableSoundEffect
-    {
-        Place,
-        Invalid,
-        Select
-    }
-
-    public enum ItemSoundEffect
-    {
-        Pickup,
-        Drop
+        Die,
+        Step
     }
     #endregion
     
@@ -50,29 +38,35 @@ public class Audio : MonoBehaviour
     private float fadeDurationInSeconds = 0.35f;
     private float maximumVolume = 0.8f;
 
-    public void PlayBuildSoundEffect(PlaceableSoundEffect soundEffectType)
+    public void PlayBuildSoundEffect(int audioID)
     {
-        int soundID = 0;
-        switch (soundEffectType)
-        {
-            case PlaceableSoundEffect.Place:
-                soundID = 1;
-                break;
-            case PlaceableSoundEffect.Invalid:
-                soundID = 2;
-                break;
-            case PlaceableSoundEffect.Select:
-                soundID = 0;
-                break;
-        }
-        
-        AudioClip clipToPlay = buildSFX[soundID];
+        AudioClip clipToPlay = buildSFX[audioID];
         generalSFXSource.PlayOneShot(clipToPlay);
     }
     
+    public void PlayGameSoundEffect(int audioID)
+    {
+        AudioClip clipToPlay = gameSFX[audioID];
+        generalSFXSource.PlayOneShot(clipToPlay);
+    }
+    
+    /// <summary>
+    /// Instead of AudioIDs, this method uses an enum because almost every player sound has variations that are randomly picked.
+    /// </summary>
+    /// <param name="player"></param>
+    /// <param name="soundEffectType"></param>
     public void PlayPlayerSoundEffect(PlayerController player, PlayerSoundEffect soundEffectType)
     {
         AudioSource source = player.GetComponent<AudioSource>();
+        
+        if (soundEffectType == PlayerSoundEffect.Step)
+        {
+            source.pitch = Random.Range(0.9f, 1.1f);
+        }
+        else
+        {
+            source.pitch = 1f;
+        }
         
         source.PlayOneShot(RandomPlayerClip(soundEffectType));
     }
@@ -97,6 +91,9 @@ public class Audio : MonoBehaviour
                 break;
             case PlayerSoundEffect.Die:
                 clipID = 12;
+                break;
+            case PlayerSoundEffect.Step:
+                clipID = 13;
                 break;
         }
 
