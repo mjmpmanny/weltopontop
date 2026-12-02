@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 406cd9f0b705ae0418518d069610a48a, type: 3}
   m_Name: 3x3 Platform
   m_EditorClassIdentifier: Assembly-CSharp::ObjectDefinition
-  displayName: 3x3
+  displayName: Small Platform
+  description: Add a landing spot to help players cross gaps
   category: 2
   prefab: {fileID: 2627303076870429086, guid: 5acfad9b323117f41808e2d13acf21c4, type: 3}
   previewPrefab: {fileID: 0}

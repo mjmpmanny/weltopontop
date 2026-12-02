@@ -14,6 +14,14 @@ public class ObjectSelectionCursors : MonoBehaviour
     
     [SerializeField] private ObjectDefinition[] slotDefinitions;
     
+    [Header("Object Descriptions")]
+    [SerializeField] private ObjectDescriptionCard descriptionCardTemplate;
+
+    private readonly Dictionary<int, ObjectDescriptionCard>
+        descriptionCards = new();
+    
+    private readonly Dictionary<int, RectTransform> hoverFrames = new();
+    
     [Header("Object Offers")]
     [Tooltip("The maximum offer count is the joined-player count plus this number.")]
     [SerializeField, Min(0)] private int extraOfferLimit = 2;
@@ -31,6 +39,15 @@ public class ObjectSelectionCursors : MonoBehaviour
     private readonly List<Mesh> generatedPreviewMeshes = new();
     
     [SerializeField] private float previewFitSize = 1.25f;
+    
+    [Header("Preview Glow")]
+    [SerializeField] private Sprite previewGlowSprite;
+
+    [SerializeField, Range(0f, 1f)]
+    private float previewGlowOpacity = 0.18f;
+
+    [SerializeField, Range(0.1f, 1.5f)]
+    private float previewGlowSize = 0.85f;
     
     [SerializeField] private Camera previewCamera;
     [SerializeField] private RectTransform previewImageRect;
@@ -132,6 +149,11 @@ public class ObjectSelectionCursors : MonoBehaviour
 
     private void OnEnable()
     {
+        if (descriptionCardTemplate != null)
+            descriptionCardTemplate.gameObject.SetActive(false);
+
+        Canvas.ForceUpdateCanvases();
+        
         claimedSlotByPlayer.Clear();
         selectionTitle.text = "Object Selection";
         GenerateOffers();
@@ -177,8 +199,16 @@ public class ObjectSelectionCursors : MonoBehaviour
                     pairedGamepad = gamepad;
             }
             
-            cursors.Add((player, player.actions["Move"], pairedMouse, pairedGamepad, cursor));
+            cursors.Add((
+                player,
+                player.actions["Move"],
+                pairedMouse,
+                pairedGamepad,
+                cursor));
         }
+        
+        CreateDescriptionCards();
+        CreateHoverFrames();
     }
     
     private void RefreshPreviews()
@@ -218,6 +248,7 @@ public class ObjectSelectionCursors : MonoBehaviour
 
             float targetSize = cameraHeight * slotFraction * 0.8f;
             frame.transform.localScale = Vector3.one * (targetSize / diameter);
+            CreatePreviewGlow(slotIndex);
         }
     }
     
@@ -328,6 +359,9 @@ public class ObjectSelectionCursors : MonoBehaviour
                 break;
             }
         }
+        
+        UpdateDescriptionCards();
+        UpdateHoverFrames();
     }
     
     private void ShowClaimMarker(int slotIndex, int playerIndex)
@@ -339,13 +373,16 @@ public class ObjectSelectionCursors : MonoBehaviour
         markerRect.anchorMin = new Vector2(0f, 0f);
         markerRect.anchorMax = new Vector2(1f, 0f);
         markerRect.pivot = new Vector2(0.5f, 0f);
-        markerRect.anchoredPosition = Vector2.zero;
-        markerRect.sizeDelta = new Vector2(0f, 40f);
+        markerRect.anchoredPosition = new Vector2(0f, 28f);
+        markerRect.sizeDelta = new Vector2(-56f, 32f);
 
         TextMeshProUGUI label = marker.AddComponent<TextMeshProUGUI>();
         label.font = selectionTitle.font;
         label.text = $"P{playerIndex + 1} CLAIMED";
-        label.fontSize = 26f;
+        label.fontSize = 22f;
+        label.enableAutoSizing = true;
+        label.fontSizeMin = 16f;
+        label.fontSizeMax = 22f;
         label.alignment = TextAlignmentOptions.Center;
         label.color = CursorColors[playerIndex % CursorColors.Length];
         label.raycastTarget = false;
@@ -396,8 +433,9 @@ public class ObjectSelectionCursors : MonoBehaviour
             return;
 
         Rect image = previewImageRect.rect;
+        
         Rect safeArea = Rect.MinMaxRect(
-            image.xMin + 120f, image.yMin + 120f,
+            image.xMin + 120f, image.yMin + 250f,
             image.xMax - 120f, image.yMax - 200f);
 
         int columns = Mathf.Min(count, 2);
@@ -450,6 +488,22 @@ public class ObjectSelectionCursors : MonoBehaviour
 
     private void OnDisable()
     {
+        foreach (RectTransform frame in hoverFrames.Values)
+        {
+            if (frame != null)
+                Destroy(frame.gameObject);
+        }
+
+        hoverFrames.Clear();
+        
+        foreach (ObjectDescriptionCard card in descriptionCards.Values)
+        {
+            if (card != null)
+                Destroy(card.gameObject);
+        }
+
+        descriptionCards.Clear();
+        
         foreach (var (_, _, _, _, cursor) in cursors)
         {
             if (cursor != null)
@@ -477,5 +531,259 @@ public class ObjectSelectionCursors : MonoBehaviour
         }
 
         generatedPreviewMeshes.Clear();
+    }
+    
+    private void CreateDescriptionCards()
+{
+    if (descriptionCardTemplate == null)
+    {
+        Debug.LogError("Assign the Description Card Template.", this);
+        return;
+    }
+
+    int count = cursors.Count;
+    if (count == 0)
+        return;
+
+    RectTransform panel = (RectTransform)transform;
+
+    const float margin = 24f;
+    const float gap = 12f;
+
+    float availableWidth =
+        panel.rect.width - margin * 2f - gap * (count - 1);
+
+    float cardWidth = Mathf.Min(420f, availableWidth / count);
+    float totalWidth = cardWidth * count + gap * (count - 1);
+    float startX = (panel.rect.width - totalWidth) * 0.5f;
+
+    for (int i = 0; i < count; i++)
+    {
+        PlayerInput player = cursors[i].player;
+
+        ObjectDescriptionCard card =
+            Instantiate(descriptionCardTemplate, transform);
+
+        card.name = $"P{player.playerIndex + 1} Description";
+
+        RectTransform rect = (RectTransform)card.transform;
+        rect.anchorMin = rect.anchorMax = Vector2.zero;
+        rect.pivot = Vector2.zero;
+        rect.sizeDelta = new Vector2(cardWidth, 190f);
+        rect.anchoredPosition = new Vector2(
+            startX + i * (cardWidth + gap),
+            margin);
+
+        card.Configure(
+            player.playerIndex,
+            CursorColors[player.playerIndex % CursorColors.Length]);
+
+        card.gameObject.SetActive(true);
+        descriptionCards.Add(player.playerIndex, card);
+    }
+
+    // Keep cursors visible above the cards.
+    foreach (var entry in cursors)
+        entry.cursor.transform.SetAsLastSibling();
+}
+
+    private int GetHoveredSlot(RectTransform cursorRect)
+    {
+        Vector2 screenPoint =
+            RectTransformUtility.WorldToScreenPoint(null, cursorRect.position);
+
+        for (int i = 0; i < previewClaimAreas.Length; i++)
+        {
+            if (RectTransformUtility.RectangleContainsScreenPoint(
+                previewClaimAreas[i], screenPoint, null))
+            {
+                return i;
+            }
+        }
+
+        return -1;
+    }
+
+    private void UpdateDescriptionCards()
+    {
+        foreach (var entry in cursors)
+        {
+            int playerIndex = entry.player.playerIndex;
+
+            if (!descriptionCards.TryGetValue(playerIndex, out var card))
+                continue;
+
+            int hoveredSlot = GetHoveredSlot(entry.cursor.rectTransform);
+
+            if (hoveredSlot < 0)
+            {
+                card.Clear();
+                continue;
+            }
+
+            string statusText = "Available";
+
+            foreach (var claim in claimedSlotByPlayer)
+            {
+                if (claim.Value != hoveredSlot)
+                    continue;
+
+                statusText = claim.Key == playerIndex
+                    ? "Your selection"
+                    : $"Claimed by P{claim.Key + 1}";
+
+                break;
+            }
+
+            card.Show(offeredDefinitions[hoveredSlot], statusText);
+        }
+    }
+    
+    private void CreateHoverFrames()
+    {
+        foreach (var entry in cursors)
+        {
+            int playerIndex = entry.player.playerIndex;
+            Color color = CursorColors[playerIndex % CursorColors.Length];
+
+            GameObject frameObject = new GameObject(
+                $"P{playerIndex + 1} Hover Frame",
+                typeof(RectTransform));
+
+            RectTransform frame = (RectTransform)frameObject.transform;
+            frame.SetParent(transform, false);
+
+            CreateFrameEdge(
+                frame, color,
+                new Vector2(0f, 0f), new Vector2(1f, 0f),
+                new Vector2(0.5f, 0f), new Vector2(0f, 3f));
+
+            CreateFrameEdge(
+                frame, color,
+                new Vector2(0f, 1f), new Vector2(1f, 1f),
+                new Vector2(0.5f, 1f), new Vector2(0f, 3f));
+
+            CreateFrameEdge(
+                frame, color,
+                new Vector2(0f, 0f), new Vector2(0f, 1f),
+                new Vector2(0f, 0.5f), new Vector2(3f, 0f));
+
+            CreateFrameEdge(
+                frame, color,
+                new Vector2(1f, 0f), new Vector2(1f, 1f),
+                new Vector2(1f, 0.5f), new Vector2(3f, 0f));
+
+            frameObject.SetActive(false);
+            hoverFrames.Add(playerIndex, frame);
+        }
+    }
+
+    private void CreateFrameEdge(
+        RectTransform parent,
+        Color color,
+        Vector2 anchorMin,
+        Vector2 anchorMax,
+        Vector2 pivot,
+        Vector2 size)
+    {
+        GameObject edgeObject = new GameObject(
+            "Border",
+            typeof(RectTransform),
+            typeof(Image));
+
+        RectTransform edge = (RectTransform)edgeObject.transform;
+        edge.SetParent(parent, false);
+        edge.anchorMin = anchorMin;
+        edge.anchorMax = anchorMax;
+        edge.pivot = pivot;
+        edge.sizeDelta = size;
+        edge.anchoredPosition = Vector2.zero;
+
+        Image image = edgeObject.GetComponent<Image>();
+        image.color = color;
+        image.raycastTarget = false;
+    }
+
+    private void UpdateHoverFrames()
+    {
+        foreach (var entry in cursors)
+        {
+            int playerIndex = entry.player.playerIndex;
+
+            if (!hoverFrames.TryGetValue(playerIndex, out RectTransform frame))
+                continue;
+
+            int hoveredSlot = GetHoveredSlot(entry.cursor.rectTransform);
+
+            if (hoveredSlot < 0)
+            {
+                frame.gameObject.SetActive(false);
+                continue;
+            }
+
+            RectTransform claimArea = previewClaimAreas[hoveredSlot];
+
+            if (frame.parent != claimArea)
+                frame.SetParent(claimArea, false);
+
+            float inset = 4f + (playerIndex % CursorColors.Length) * 5f;
+
+            frame.anchorMin = Vector2.zero;
+            frame.anchorMax = Vector2.one;
+            frame.offsetMin = new Vector2(inset, inset);
+            frame.offsetMax = new Vector2(-inset, -inset);
+            frame.gameObject.SetActive(true);
+        }
+    }
+    
+    private void CreatePreviewGlow(int slotIndex)
+    {
+        if (previewGlowSprite == null)
+            return;
+
+        Transform anchor = previewAnchors[slotIndex];
+
+        GameObject glowObject = new GameObject("Preview Glow");
+        glowObject.transform.SetParent(anchor, false);
+
+        // Position farther from the camera than the preview model.
+        Vector3 viewportPosition =
+            previewCamera.WorldToViewportPoint(anchor.position);
+
+        viewportPosition.z += 1f;
+
+        glowObject.transform.position =
+            previewCamera.ViewportToWorldPoint(viewportPosition);
+
+        glowObject.transform.rotation = previewCamera.transform.rotation;
+
+        SpriteRenderer glow = glowObject.AddComponent<SpriteRenderer>();
+        glow.sprite = previewGlowSprite;
+        glow.color = new Color(1f, 1f, 1f, previewGlowOpacity);
+
+        float depth = Vector3.Dot(
+            glowObject.transform.position - previewCamera.transform.position,
+            previewCamera.transform.forward);
+
+        float cameraHeight = Vector3.Distance(
+            previewCamera.ViewportToWorldPoint(
+                new Vector3(0.5f, 0f, depth)),
+            previewCamera.ViewportToWorldPoint(
+                new Vector3(0.5f, 1f, depth)));
+
+        float slotFraction =
+            previewClaimAreas[slotIndex].rect.height /
+            previewImageRect.rect.height;
+
+        float worldSize = cameraHeight * slotFraction * previewGlowSize;
+
+        Vector3 spriteSize = previewGlowSprite.bounds.size;
+        float spriteDiameter = Mathf.Max(spriteSize.x, spriteSize.y);
+
+        if (spriteDiameter > 0f)
+        {
+            glowObject.transform.localScale =
+                Vector3.one * (worldSize / spriteDiameter);
+        }
     }
 }

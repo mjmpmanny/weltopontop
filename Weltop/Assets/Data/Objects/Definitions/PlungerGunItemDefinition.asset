@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 406cd9f0b705ae0418518d069610a48a, type: 3}
   m_Name: PlungerGunItemDefinition
   m_EditorClassIdentifier: Assembly-CSharp::ObjectDefinition
-  displayName: Projectile Item
+  displayName: Plunger Gun
+  description: Place a spawner that supplies a plunger gun each Parkour round. Hit opponents to pull them toward you
   category: 0
   prefab: {fileID: 8803797871038684533, guid: e5221bfd46215ad49891c8503403cbfd, type: 3}
   previewPrefab: {fileID: 7082817062611548972, guid: c2ffc7580a592a143a95740b1394ca22, type: 3}
-  selectionWeight: 5
+  selectionWeight: 1
   effects: []

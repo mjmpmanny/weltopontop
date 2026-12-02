@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 406cd9f0b705ae0418518d069610a48a, type: 3}
   m_Name: 12x2 Platform
   m_EditorClassIdentifier: Assembly-CSharp::ObjectDefinition
-  displayName: 12x2
+  displayName: Long Platform
+  description: Bridge gaps and create new routes toward the hill
   category: 2
   prefab: {fileID: 4454086740883758807, guid: 48b7cfcb37620ee4c9b1c1ae0be05445, type: 3}
   previewPrefab: {fileID: 0}
