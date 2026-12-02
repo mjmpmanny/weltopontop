@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 406cd9f0b705ae0418518d069610a48a, type: 3}
   m_Name: HitscanItemDefinition
   m_EditorClassIdentifier: Assembly-CSharp::ObjectDefinition
-  displayName: Hitscan Item
+  displayName: Laser Gun
+  description: Place a spawner that supplies a laser gun each Parkour round. Land instant hits with powerful knockback
   category: 0
   prefab: {fileID: 8803797871038684533, guid: 5407d110ee3c626488ca1a54b1e372fe, type: 3}
   previewPrefab: {fileID: 7082817062611548972, guid: adcc2f46de2951b49a9a48251126cf4c, type: 3}
-  selectionWeight: 5
+  selectionWeight: 1
   effects: []

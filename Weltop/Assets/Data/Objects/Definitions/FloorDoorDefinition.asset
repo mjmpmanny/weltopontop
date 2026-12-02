@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 406cd9f0b705ae0418518d069610a48a, type: 3}
   m_Name: FloorDoorDefinition
   m_EditorClassIdentifier: Assembly-CSharp::ObjectDefinition
-  displayName: Floor Door
+  displayName: Trap Door
+  description: A floor that opens beneath players. Make a shortcut risky
   category: 2
   prefab: {fileID: 9103088141614523238, guid: 60f13779c5771dc439ecb6eb765faec8, type: 3}
   previewPrefab: {fileID: 0}

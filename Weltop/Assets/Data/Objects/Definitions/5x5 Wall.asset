@@ -12,7 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 406cd9f0b705ae0418518d069610a48a, type: 3}
   m_Name: 5x5 Wall
   m_EditorClassIdentifier: Assembly-CSharp::ObjectDefinition
-  displayName: 5x5 Wall
+  displayName: Wall
+  description: Block a route or create cover from incoming shots
   category: 2
   prefab: {fileID: 2340437269947726253, guid: 100e33706331a7640aea0adc0ca731a4, type: 3}
   previewPrefab: {fileID: 0}
