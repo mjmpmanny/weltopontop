@@ -47,6 +47,8 @@ public class RangedBaseItem : BasicBaseItem
         instantiatedProjectile.playerOwner = player.gameObject;
         instantiatedProjectile.transform.SetParent(null, true);
 
+        player.animationController.PlayAttackAnimation();
+
         FinishShot();
     }
     

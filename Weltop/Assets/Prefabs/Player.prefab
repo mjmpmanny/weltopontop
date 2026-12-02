@@ -927,6 +927,8 @@ MonoBehaviour:
   MaxAirSpeed: 5
   AirDampening: 2
   holdItemPosition: {fileID: 2090427247027326700}
+  animationController: {fileID: 0}
+  itemDropEdgeMargin: 0.75
   LastSolidGround: {x: 0, y: 0, z: 0}
   itemMovementMultiplier: 0
   itemJumpMultiplier: 0

@@ -21,10 +21,10 @@ public class BasicBaseItem : MonoBehaviour , I_Item, I_Interactable
 
     public enum AnimationType
     {
-        Default = 0,
+        Default_OneHandedWeapon = 0,
         Rifle = 1,
-        OneHanded = 2,
-        twohanded = 3
+        Pistol = 2,
+        Twohanded = 3
     }
 
     public bool CanBeInteractedWith()
@@ -82,7 +82,7 @@ public class BasicBaseItem : MonoBehaviour , I_Item, I_Interactable
     }
     public virtual void ThrowItem(Vector3 origin, Vector3 rotation)
     {
-        player.animationController.PlayAttackAnimation();
+        player.animationController.PlaySwingAnimation();
 
         SetAllChildLayers(gameObject, 16);
         SetColliderEnabled(gameObject, true);
