@@ -56,8 +56,8 @@ public class PlayerController : MonoBehaviour
     
     //Sound effect handlers
     private Audio audio;
-    private bool justLanded;
-    private bool isMoving;
+    private bool wasGroundedForAudio;
+    private bool movementAudioWasActive;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
@@ -90,13 +90,6 @@ public class PlayerController : MonoBehaviour
     {
         OnGround -= Time.deltaTime;
         LandingTimer -= Time.deltaTime;
-
-        isMoving = rb.linearVelocity.magnitude > 0f;
-        
-        if (isMoving && OnGround > 0)
-        {
-            FootSteps();
-        }
     }
 
         void jump(CallbackContext ctx)
@@ -106,8 +99,7 @@ public class PlayerController : MonoBehaviour
 
             if (!canJump)
                 return;
-
-            justLanded = false;
+            
             audio.PlayPlayerSoundEffect(this, Audio.PlayerSoundEffect.Jump);
             OnGround = 0;
             LandingTimer = LandingCooldown;
@@ -154,17 +146,14 @@ public class PlayerController : MonoBehaviour
             OnGround = CoyoteJumpTime;
             rb.linearDamping = momentumDampening;
             animationController.OnLand();
-            if (!justLanded)
-            {
-                audio.PlayPlayerSoundEffect(this, Audio.PlayerSoundEffect.Land);
-                justLanded = true;
-            }
         } else
         {
             animationController.OnJump();
             rb.linearDamping = 0;
 
         }
+        
+        UpdateMovementSounds(cap);
         
         //basic movement
         Vector2 moveinput = inp.actions["Move"].ReadValue<Vector2>();
@@ -215,14 +204,64 @@ public class PlayerController : MonoBehaviour
     }
 
     private float footstepCounter = 0;
+    private void UpdateMovementSounds(CapsuleCollider cap)
+    {
+        bool groundedForAudio =
+            LandingTimer < 0f &&
+            rb.linearVelocity.y <= 0.1f &&
+            Physics.Raycast(
+                cap.bounds.center,
+                Vector3.down,
+                out RaycastHit ground,
+                cap.bounds.extents.y + 0.1f,
+                1 << 0,
+                QueryTriggerInteraction.Ignore) &&
+            ground.normal.y >= 0.5f;
+
+        if (!canMove || audio == null)
+        {
+            footstepCounter = 0f;
+            wasGroundedForAudio = groundedForAudio;
+            movementAudioWasActive = false;
+            return;
+        }
+
+        // Play once when an active player returns to the ground.
+        if (movementAudioWasActive &&
+            !wasGroundedForAudio &&
+            groundedForAudio)
+        {
+            audio.PlayPlayerSoundEffect(
+                this, Audio.PlayerSoundEffect.Land);
+        }
+
+        Vector3 horizontalVelocity = rb.linearVelocity;
+        horizontalVelocity.y = 0f;
+
+        if (groundedForAudio &&
+            horizontalVelocity.sqrMagnitude > 0.04f)
+        {
+            FootSteps();
+        }
+        else
+        {
+            footstepCounter = 0f;
+        }
+
+        wasGroundedForAudio = groundedForAudio;
+        movementAudioWasActive = true;
+    }
+
     private void FootSteps()
     {
-        footstepCounter += Time.deltaTime;
+        footstepCounter += Time.fixedDeltaTime;
 
         if (footstepCounter >= 0.25f)
         {
-            audio.PlayPlayerSoundEffect(this, Audio.PlayerSoundEffect.Step);
-            footstepCounter = 0;
+            audio.PlayPlayerSoundEffect(
+                this, Audio.PlayerSoundEffect.Step);
+
+            footstepCounter = 0f;
         }
     }
     

@@ -56,9 +56,13 @@ public class RagdollController : MonoBehaviour
     {
         if (viewSwitcher.SwitchToRagdoll())
         {
-            if (!isRagdolled)
+            PlayerStats stats = GetComponent<PlayerStats>();
+
+            if (!isRagdolled && (stats == null || !stats.IsDead))
             {
-                audio.PlayPlayerSoundEffect(gameObject.GetComponent<PlayerController>(), Audio.PlayerSoundEffect.Grunt);
+                audio.PlayPlayerSoundEffect(
+                    playerCon,
+                    Audio.PlayerSoundEffect.Grunt);
             }
             isRagdolled = true;
             RagdollTimer = RagdollTime;

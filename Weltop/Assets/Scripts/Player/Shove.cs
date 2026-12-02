@@ -83,9 +83,9 @@ public class Shove : MonoBehaviour
 
             if (ApplyShoveHit(playerToShove, playerCam.transform.forward))
             {
-                audio.PlayPlayerSoundEffect(playerController, Audio.PlayerSoundEffect.Shove);
-                audio.PlayPlayerSoundEffect(playerToShove.transform.root.GetComponentInChildren<PlayerController>(),
-                    Audio.PlayerSoundEffect.Grunt);
+                audio.PlayPlayerSoundEffect(
+                    playerController,
+                    Audio.PlayerSoundEffect.Shove);
             }
             
 
