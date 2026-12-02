@@ -14,6 +14,10 @@ public enum ObjectCategory
 public class ObjectDefinition : ScriptableObject
 {
     [SerializeField] private string displayName;
+    
+    [TextArea(2, 4)]
+    [SerializeField] private string description;
+    
     [SerializeField] private ObjectCategory category;
     [SerializeField] private GameObject prefab;
     [SerializeField] private GameObject previewPrefab;
@@ -26,6 +30,7 @@ public class ObjectDefinition : ScriptableObject
         new ObjectEffectDefinition[0];
 
     public string DisplayName => displayName;
+    public string Description => description;
     public ObjectCategory Category => category;
     public GameObject Prefab => prefab;
     public GameObject PreviewPrefab => previewPrefab != null ? previewPrefab : prefab;

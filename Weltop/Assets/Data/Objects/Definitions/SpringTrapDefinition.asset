@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: SpringTrapDefinition
   m_EditorClassIdentifier: Assembly-CSharp::ObjectDefinition
   displayName: Spring Trap
+  description: Launch players who step on it. Create a shortcut or disrupt their route
   category: 2
   prefab: {fileID: 1535250928229649355, guid: 9d31e2bee3a415048a796bccc917d662, type: 3}
   previewPrefab: {fileID: 0}

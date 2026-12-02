@@ -12,9 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 406cd9f0b705ae0418518d069610a48a, type: 3}
   m_Name: GunItemDefinition
   m_EditorClassIdentifier: Assembly-CSharp::ObjectDefinition
-  displayName: Projectile Item
+  displayName: Projectile Gun
+  description: Place a spawner that supplies a gun each Parkour round. Fire projectiles to knock opponents down
   category: 0
   prefab: {fileID: 8803797871038684533, guid: 38c15aab928caf04597c7aa5d41c0dfb, type: 3}
   previewPrefab: {fileID: 7082817062611548972, guid: 6ad9a16b6f8e53648b1b08f4fd3263cd, type: 3}
-  selectionWeight: 5
+  selectionWeight: 1
   effects: []
