@@ -34245,18 +34245,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Game
       objectReference: {fileID: 0}
-    - target: {fileID: 3897183354134790948, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
-      propertyPath: m_IsActive
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 6057524480478498056, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
       propertyPath: countdownText
       value: 
       objectReference: {fileID: 854944731}
-    - target: {fileID: 6057524480478498056, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
-      propertyPath: startGamePanel
-      value: 
-      objectReference: {fileID: 849488092}
     - target: {fileID: 6057524480478498056, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
       propertyPath: parkourRoundPanel
       value: 
@@ -34265,6 +34257,14 @@ PrefabInstance:
       propertyPath: timerCountdownPanel
       value: 
       objectReference: {fileID: 849488092}
+    - target: {fileID: 7129303488922252244, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
+      propertyPath: currentSource
+      value: 
+      objectReference: {fileID: 1304453089}
+    - target: {fileID: 7129303488922252244, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
+      propertyPath: incomingSource
+      value: 
+      objectReference: {fileID: 994806574}
     - target: {fileID: 7596661492919311209, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -34309,10 +34309,26 @@ PrefabInstance:
       propertyPath: objectSelectionPanel
       value: 
       objectReference: {fileID: 172449571}
-    - target: {fileID: 7839831294914270137, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
-      propertyPath: objectSelectionDuration
-      value: 20
-      objectReference: {fileID: 0}
+    - target: {fileID: 8720261675554692631, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
+      propertyPath: hill
+      value: 
+      objectReference: {fileID: 742241005}
+    - target: {fileID: 8720261675554692631, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
+      propertyPath: 'possibleSpawnLocations.Array.data[0]'
+      value: 
+      objectReference: {fileID: 1234116578}
+    - target: {fileID: 8720261675554692631, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
+      propertyPath: 'possibleSpawnLocations.Array.data[1]'
+      value: 
+      objectReference: {fileID: 1879730419}
+    - target: {fileID: 8720261675554692631, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
+      propertyPath: 'possibleSpawnLocations.Array.data[2]'
+      value: 
+      objectReference: {fileID: 669197266}
+    - target: {fileID: 8720261675554692631, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
+      propertyPath: 'possibleSpawnLocations.Array.data[3]'
+      value: 
+      objectReference: {fileID: 165349004}
     - target: {fileID: 9115495954152648876, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
       propertyPath: winnerText
       value: 
@@ -34380,20 +34396,14 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 3897183354134790948, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
-      insertIndex: 2
-      addedObject: {fileID: 1439114629}
-    - targetCorrespondingSourceObject: {fileID: 3897183354134790948, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1439114630}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
 --- !u!114 &1439114625 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 2183085892245654979, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
   m_PrefabInstance: {fileID: 1439114624}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1439114628}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: db91b90d13024ee4cbc4de9d71701f36, type: 3}
@@ -34404,7 +34414,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7839831294914270137, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
   m_PrefabInstance: {fileID: 1439114624}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1439114628}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a8b181629afdedc4f8e036eb7e443c92, type: 3}
@@ -34415,51 +34425,12 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 9115495954152648876, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
   m_PrefabInstance: {fileID: 1439114624}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1439114628}
+  m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 40e4bccd404568144b0b94b82ebad7d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UI
---- !u!1 &1439114628 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3897183354134790948, guid: eeb19f0d9a46eb348a1c76f0de632f2a, type: 3}
-  m_PrefabInstance: {fileID: 1439114624}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1439114629
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1439114628}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8af5f027d2cc85b4d86fb9011cd737c7, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HillMover
-  hill: {fileID: 742241005}
-  possibleSpawnLocations:
-  - {fileID: 1234116578}
-  - {fileID: 1879730419}
-  - {fileID: 669197266}
-  - {fileID: 165349004}
---- !u!114 &1439114630
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1439114628}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8dd40fc7553a8584eba639dfee6b1fcb, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Audio
-  parkourRound: {fileID: 8300000, guid: dc7a413d56dd75148a420864959902c6, type: 3}
-  buildRound: {fileID: 8300000, guid: 910dcef455bfa134fb6ee999fdb025aa, type: 3}
-  currentSource: {fileID: 1304453089}
-  incomingSource: {fileID: 994806574}
 --- !u!1 &1440341231
 GameObject:
   m_ObjectHideFlags: 0

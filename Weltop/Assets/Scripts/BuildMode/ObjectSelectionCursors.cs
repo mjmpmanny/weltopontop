@@ -350,6 +350,8 @@ public class ObjectSelectionCursors : MonoBehaviour
                     break;
 
                 claimedSlotByPlayer.Add(player.playerIndex, slotIndex);
+                Audio audio = FindFirstObjectByType<Audio>();
+                audio.PlayBuildSoundEffect(0);
                 ShowClaimMarker(slotIndex, player.playerIndex);
                 selectionTitle.text =
                     $"Player {player.playerIndex + 1} claimed object {slotIndex + 1}" +

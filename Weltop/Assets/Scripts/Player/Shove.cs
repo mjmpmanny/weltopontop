@@ -39,6 +39,7 @@ public class Shove : MonoBehaviour
 
     private void Start()
     {
+        audio = FindFirstObjectByType<Audio>();
         player = gameObject;
         rb = player.GetComponent<Rigidbody>();
 
@@ -81,7 +82,12 @@ public class Shove : MonoBehaviour
             GameObject playerToShove = FindPlayerToShove();
 
             if (ApplyShoveHit(playerToShove, playerCam.transform.forward))
-                audio.PlayPlayerSoundEffect(playerController, Audio.PlayerSoundEffect.Shove);
+            {
+                audio.PlayPlayerSoundEffect(
+                    playerController,
+                    Audio.PlayerSoundEffect.Shove);
+            }
+            
 
             StartCoroutine(ShoveCooldown());
         }
