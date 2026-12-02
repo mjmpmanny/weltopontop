@@ -54,9 +54,14 @@ public class PlayerController : MonoBehaviour
     private float JumpMultiplier =>
         objectEffects != null ? objectEffects.JumpMultiplier : 1f;
     
+    //Sound effect handlers
+    private Audio audio;
+    private bool justLanded;
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private void Awake()
     {
+        audio = FindFirstObjectByType<Audio>();
         objectEffects = GetComponent<PlayerObjectEffects>();
         viewSwitcher = GetComponent<ViewSwitcher>();
         inp = GetComponent<PlayerInput>();
@@ -93,7 +98,9 @@ public class PlayerController : MonoBehaviour
 
             if (!canJump)
                 return;
-            
+
+            justLanded = false;
+            audio.PlayPlayerSoundEffect(this, Audio.PlayerSoundEffect.Jump);
             OnGround = 0;
             LandingTimer = LandingCooldown;
             rb.linearDamping = 0;
@@ -139,6 +146,11 @@ public class PlayerController : MonoBehaviour
             OnGround = CoyoteJumpTime;
             rb.linearDamping = momentumDampening;
             animationController.OnLand();
+            if (!justLanded)
+            {
+                audio.PlayPlayerSoundEffect(this, Audio.PlayerSoundEffect.Land);
+                justLanded = true;
+            }
         } else
         {
             animationController.OnJump();

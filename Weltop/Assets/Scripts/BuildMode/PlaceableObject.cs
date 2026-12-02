@@ -219,7 +219,11 @@ public class PlaceableObject : MonoBehaviour
         SetInvalidVisual(invalid);
 
         if (invalid)
+        {
+            Audio audio = FindFirstObjectByType<Audio>();
+            audio.PlayBuildSoundEffect(Audio.PlaceableSoundEffect.Invalid);
             return false;
+        }
 
         SetInvalidVisual(false);
 

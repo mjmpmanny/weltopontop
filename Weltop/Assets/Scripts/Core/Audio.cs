@@ -5,16 +5,13 @@ using Random = UnityEngine.Random;
 
 public class Audio : MonoBehaviour
 {
-    //Set this number to how many sounds of that type exist.
-    //Sounds MUST follow the naming convention: "shove1.wav, shove2.wav, etc." (Use 1, even if you only have 1)
-    private int jumpSoundsCount = 1;
-    private int landSoundsCount = 1;
-    private int gruntSoundsCount = 1;
-    private int shoveSoundsCount = 1;
-
-    //Can't use Resources.Load because these files are too big and will lag the game.
     public AudioClip parkourRound;
     public AudioClip buildRound;
+
+    //All sound effects are added and preloaded here. There is a list of sound effect IDs that correspond to this array number.
+    public AudioClip[] buildSFX;
+    public AudioClip[] playerSFX;
+    public AudioClip[] itemSFX;
     
     #region Enum Definitions
     public enum MusicType
@@ -29,13 +26,15 @@ public class Audio : MonoBehaviour
         Jump,
         Land,
         Grunt,
-        Shove
+        Shove,
+        Die
     }
 
     public enum PlaceableSoundEffect
     {
         Place,
-        Invalid
+        Invalid,
+        Select
     }
 
     public enum ItemSoundEffect
@@ -47,9 +46,30 @@ public class Audio : MonoBehaviour
     
     public AudioSource currentSource;
     public AudioSource incomingSource;    
+    public AudioSource generalSFXSource;
     private float fadeDurationInSeconds = 0.35f;
     private float maximumVolume = 0.8f;
 
+    public void PlayBuildSoundEffect(PlaceableSoundEffect soundEffectType)
+    {
+        int soundID = 0;
+        switch (soundEffectType)
+        {
+            case PlaceableSoundEffect.Place:
+                soundID = 1;
+                break;
+            case PlaceableSoundEffect.Invalid:
+                soundID = 2;
+                break;
+            case PlaceableSoundEffect.Select:
+                soundID = 0;
+                break;
+        }
+        
+        AudioClip clipToPlay = buildSFX[soundID];
+        generalSFXSource.PlayOneShot(clipToPlay);
+    }
+    
     public void PlayPlayerSoundEffect(PlayerController player, PlayerSoundEffect soundEffectType)
     {
         AudioSource source = player.GetComponent<AudioSource>();
@@ -59,32 +79,41 @@ public class Audio : MonoBehaviour
 
     public AudioClip RandomPlayerClip(PlayerSoundEffect soundEffectType)
     {
-        string retrievePath = "";
-        int clipVariant = 0;
+        int clipID = 0;
         
         switch (soundEffectType)
         {
             case PlayerSoundEffect.Grunt:
-                retrievePath = "Audio/SFX/Player/grunt";
-                clipVariant = GetRandomInt(gruntSoundsCount);
+                clipID = GetRandomInt(0, 2);
                 break;
             case PlayerSoundEffect.Jump:
-                retrievePath = "Audio/SFX/Player/jump";
-                clipVariant = GetRandomInt(jumpSoundsCount);
+                clipID = GetRandomInt(3, 6);
                 break;
             case PlayerSoundEffect.Land:
-                retrievePath = "Audio/SFX/Player/land";
-                clipVariant = GetRandomInt(landSoundsCount);
+                clipID = GetRandomInt(7, 9);
                 break;
             case PlayerSoundEffect.Shove:
-                retrievePath = "Audio/SFX/Player/shove";
-                clipVariant = GetRandomInt(shoveSoundsCount);
+                clipID = GetRandomInt(10, 11);
+                break;
+            case PlayerSoundEffect.Die:
+                clipID = 12;
                 break;
         }
-        
-        return Resources.Load<AudioClip>($"{retrievePath}{clipVariant}");
+
+        return playerSFX[clipID];
     }
 
+    /// <summary>
+    /// Use this to enter the range of random clips. For example, if grunt has SoundIDs 4-8, then this method should input 4 and 8 for first and last clipID.
+    /// </summary>
+    /// <param name="firstClipID"></param>
+    /// <param name="lastClipID"></param>
+    /// <returns></returns>
+    private int GetRandomInt(int firstClipID, int lastClipID)
+    {
+        return Random.Range(firstClipID, lastClipID + 1);
+    }
+    
     public void PlayMusic(MusicType musicType)
     {
         switch (musicType)
@@ -127,11 +156,6 @@ public class Audio : MonoBehaviour
             return;
 
         StartCoroutine(CrossFade(buildRound));
-    }
-    
-    private int GetRandomInt(int maxCount)
-    {
-        return Random.Range(1, maxCount + 1);
     }
     
     public IEnumerator CrossFade(AudioClip newClip)
