@@ -65,6 +65,9 @@ public class LazerGun : RangedBaseItem
         if (foundHit)
             CheckIfHitPlayer(hit, forward);
 
+
+        player.animationController.PlayAttackAnimation();
+
         FinishShot();
     }
 

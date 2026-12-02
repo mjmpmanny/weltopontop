@@ -198,7 +198,12 @@ public class PlayerAnimationController : MonoBehaviour
 
     public void PlayAttackAnimation()
     {
-        _animator.Play("Attack", 1,0.2f);
+        _animator.Play("Attack", 1,0.1f);
+    }
+    public void PlaySwingAnimation()
+    {
+        _animator.Play("Swing", 1, 0.1f);
+
     }
 
 

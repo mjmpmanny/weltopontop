@@ -43,7 +43,7 @@ public class MeleeBaseItem : BasicBaseItem
             .Append(swingVisual.DOLocalRotateQuaternion(swingRestRotation, 0.16f))
             .SetLink(gameObject);
 
-        player.animationController.PlayAttackAnimation();
+        player.animationController.PlaySwingAnimation();
         GameObject target = FindPlayerToTarget(2, origin, rotation);
         if (target != null)
         {
